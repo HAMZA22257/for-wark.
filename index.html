@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamza Mahmoud Saad | Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --card: #161c2a;
+      --border: #1e2840;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --accent3: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --green: #10b981;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .5;
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: .18;
+    }
+    .glow-orb.one { width: 500px; height: 500px; background: var(--accent2); top: -200px; right: -200px; }
+    .glow-orb.two { width: 400px; height: 400px; background: var(--accent); bottom: -150px; left: -150px; }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── LANG DIVIDER ── */
+    .lang-divider {
+      position: relative;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      z-index: 1;
+    }
+    .lang-divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent2), var(--accent), var(--accent2), transparent);
+      opacity: .4;
+    }
+    .lang-divider-inner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: var(--bg);
+      padding: .5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-family: 'Space Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+    .lang-divider-inner em { color: var(--accent); font-style: normal; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 0 3rem;
+    }
+
+    .hero-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .hero-inner.rtl {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(0, 212, 255, .08);
+      border: 1px solid rgba(0, 212, 255, .25);
+      color: var(--accent);
+      padding: .35rem .9rem;
+      border-radius: 99px;
+      font-size: clamp(.7rem, 2.5vw, .8rem);
+      font-weight: 600;
+      letter-spacing: .04em;
+      animation: fadeUp .6s ease both;
+      white-space: nowrap;
+    }
+
+    .badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      min-width: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--green);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .6; transform: scale(1.3); }
+    }
+
+    .hero-name {
+      font-size: clamp(2rem, 7vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      animation: fadeUp .7s .1s ease both;
+      word-break: break-word;
+    }
+
+    .hero-name .line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      width: 100%;
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: clamp(.9rem, 2.5vw, 1.05rem);
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      animation: fadeUp .7s .3s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1.4rem;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: clamp(.8rem, 2.5vw, .9rem);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0,212,255,.25);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 30px rgba(0,212,255,.4); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { padding: 4rem 0; }
+
+    .section-title {
+      font-size: clamp(1.3rem, 4vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .skill-card.visible { animation: fadeUp .5s ease forwards; }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,212,255,.08);
+    }
+
+    .skill-icon { font-size: 1.5rem; margin-bottom: .65rem; }
+    .skill-name { font-weight: 700; font-size: clamp(.88rem, 2vw, 1rem); margin-bottom: .3rem; }
+    .skill-desc { font-size: clamp(.75rem, 2vw, .82rem); color: var(--muted); line-height: 1.6; }
+
+    /* ── TAGS ── */
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+
+    .tag {
+      padding: .28rem .8rem;
+      border-radius: 99px;
+      font-size: clamp(.7rem, 2vw, .78rem);
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .tag-blue   { background: rgba(0,212,255,.08);  color: var(--accent);  border-color: rgba(0,212,255,.25); }
+    .tag-purple { background: rgba(124,58,237,.1);  color: #a78bfa;        border-color: rgba(124,58,237,.3); }
+    .tag-gold   { background: rgba(245,158,11,.08); color: var(--accent3); border-color: rgba(245,158,11,.25); }
+    .tag-green  { background: rgba(16,185,129,.08); color: var(--green);   border-color: rgba(16,185,129,.25); }
+
+    /* ── LEARNING ── */
+    .learning-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .learning-icon { font-size: 2.2rem; line-height: 1; padding-top: .1rem; }
+    .learning-text { flex: 1; min-width: 200px; }
+    .learning-text h3 { font-size: clamp(.95rem, 2.5vw, 1.1rem); font-weight: 700; margin-bottom: .3rem; }
+    .learning-text p  { color: var(--muted); font-size: clamp(.82rem, 2vw, .9rem); line-height: 1.7; }
+
+    .learning-pills { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .75rem; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .4rem .9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: clamp(.75rem, 2vw, .82rem);
+    }
+
+    .pill-cpp { background: rgba(0,212,255,.12); color: var(--accent); }
+    .pill-php { background: rgba(124,58,237,.12); color: #a78bfa; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color .25s, transform .2s;
+      overflow: hidden;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      color: var(--accent);
+    }
+
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      min-width: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .ci-green  { background: rgba(16,185,129,.12); }
+    .ci-blue   { background: rgba(0,212,255,.1); }
+    .ci-purple { background: rgba(124,58,237,.1); }
+
+    .contact-item-text { overflow: hidden; }
+    .contact-item-text small { display: block; font-size: .68rem; color: var(--muted); margin-bottom: .1rem; }
+    .contact-item-text span  { font-size: clamp(.75rem, 2vw, .88rem); font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      color: var(--muted);
+      font-size: .82rem;
+      border-top: 1px solid var(--border);
+    }
+    footer em { color: var(--accent); font-style: normal; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+
+    /* Tablet */
+    @media (max-width: 768px) {
+      .hero { min-height: auto; padding: 5rem 0 3rem; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .glow-orb.one { width: 300px; height: 300px; }
+      .glow-orb.two { width: 250px; height: 250px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      .container { padding: 0 1rem; }
+      .hero { padding: 5rem 0 2.5rem; }
+      .hero-inner { gap: 1.2rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .learning-card { padding: 1.25rem; gap: 1rem; }
+      .hero-cta { gap: .6rem; }
+      .btn { padding: .65rem 1.1rem; }
+      .lang-divider { padding: 2.5rem 1rem; }
+      .lang-divider-inner { font-size: .6rem; padding: .45rem 1rem; gap: .5rem; }
+      section { padding: 3rem 0; }
+      .glow-orb.one { width: 200px; height: 200px; top: -80px; right: -80px; }
+      .glow-orb.two { width: 180px; height: 180px; bottom: -60px; left: -60px; }
+    }
+
+    /* Very small screens */
+    @media (max-width: 360px) {
+      .hero-name { font-size: 1.8rem; }
+      .badge { font-size: .65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb one"></div>
+  <div class="glow-orb two"></div>
+
+  <!-- ════════ ENGLISH ════════ -->
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="badge">Available for Freelance Work</div>
+        <h1 class="hero-name">
+          Hamza Mahmoud Saad
+          <span class="line2">Web Developer</span>
+        </h1>
+        <p class="hero-desc">
+          I'm a 15-year-old freelance web developer who turns your ideas into fully functional websites — with sharp attention to detail, clean code, and high-quality results from start to finish. I also use AI tools to deliver faster and better outcomes.
+        </p>
+        <div class="hero-cta">
+          <a href="https://hamza22257.github.io/E3mar-Hamza/" target="_blank" class="btn btn-primary">🔗 View My Work</a>
+          <a href="https://wa.me/201097543730" target="_blank" class="btn btn-ghost">💬 Let's Talk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Technologies I Work With</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-icon">🏗️</div><div class="skill-name">HTML & CSS</div><div class="skill-desc">Building clean, well-structured foundations for every site I create</div></div>
+        <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div><div class="skill-desc">Adding life, interactivity, and dynamic behavior to the web</div></div>
+        <div class="skill-card"><div class="skill-icon">⚛️</div><div class="skill-name">React</div><div class="skill-desc">Fast, scalable UI with component-based architecture</div></div>
+        <div class="skill-card"><div class="skill-icon">🎨</div><div class="skill-name">Tailwind CSS</div><div class="skill-desc">Rapid and beautiful styling without writing CSS from scratch</div></div>
+        <div class="skill-card"><div class="skill-icon">📦</div><div class="skill-name">Bootstrap & Sass</div><div class="skill-desc">Complete design systems with organized, scalable stylesheets</div></div>
+        <div class="skill-card"><div class="skill-icon">🔗</div><div class="skill-name">Axios & Chart.js</div><div class="skill-desc">API integration and professional data visualization</div></div>
+      </div>
+      <div class="tags" style="margin-top:2rem">
+        <span class="tag tag-blue">HTML5</span>
+        <span class="tag tag-blue">CSS3</span>
+        <span class="tag tag-purple">React</span>
+        <span class="tag tag-purple">JavaScript</span>
+        <span class="tag tag-green">Tailwind</span>
+        <span class="tag tag-green">Bootstrap</span>
+        <span class="tag tag-gold">Sass</span>
+        <span class="tag tag-gold">Axios</span>
+        <span class="tag tag-blue">Chart.js</span>
+        <span class="tag tag-purple">SweetAlert2</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Currently Learning 🚀</h2>
+      <div class="learning-card">
+        <div class="learning-icon">📚</div>
+        <div class="learning-text">
+          <h3>Always Growing</h3>
+          <p>Expanding my skills toward backend development and deeper programming — on the path to becoming a full-stack developer.</p>
+          <div class="learning-pills">
+            <span class="pill pill-cpp">⚙️ C++</span>
+            <span class="pill pill-php">🐘 PHP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Get In Touch 🤝</h2>
+      <div class="contact-grid">
+        <a class="contact-item" href="https://wa.me/201097543730" target="_blank">
+          <div class="contact-item-icon ci-green">💬</div>
+          <div class="contact-item-text"><small>WhatsApp</small><span>01097543730</span></div>
+        </a>
+        <a class="contact-item" href="mailto:radwanhamza454@gmail.com">
+          <div class="contact-item-icon ci-blue">📧</div>
+          <div class="contact-item-text"><small>Email</small><span>radwanhamza454@gmail.com</span></div>
+        </a>
+        <a class="contact-item" href="https://hamza22257.github.io/E3mar-Hamza/" target="_blank">
+          <div class="contact-item-icon ci-purple">🔗</div>
+          <div class="contact-item-text"><small>Portfolio</small><span>View My Work</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SEPARATOR ════════ -->
+  <div class="lang-divider">
+    <div class="lang-divider-inner">
+      <em>EN</em> &nbsp;·&nbsp; Arabic Version Below &nbsp;·&nbsp; <em>AR</em>
+    </div>
+  </div>
+
+  <!-- ════════ ARABIC ════════ -->
+  <div dir="rtl" lang="ar">
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner rtl">
+          <div class="badge">متاح للعمل الحر · Freelance</div>
+          <h1 class="hero-name">
+            حمزة محمود سعد
+            <span class="line2">Web Developer</span>
+          </h1>
+          <p class="hero-desc">
+            مطور ويب، عمري 15 سنة، وبحوّل أفكارك لمواقع حقيقية بجودة عالية واهتمام بكل تفصيلة صغيرة. بشتغل من البداية للنهاية، وبستخدم أحدث التقنيات عشان أطلع أفضل نتيجة.
+          </p>
+          <div class="hero-cta">
+            <a href="https://hamza22257.github.io/E3mar-Hamza/" target="_blank" class="btn btn-primary">🔗 شوف شغلي</a>
+            <a href="https://wa.me/201097543730" target="_blank" class="btn btn-ghost">💬 تواصل معي</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title" style="text-align:right">التقنيات اللي بشتغل بيها</h2>
+        <div class="skills-grid">
+          <div class="skill-card"><div class="skill-icon">🏗️</div><div class="skill-name">HTML & CSS</div><div class="skill-desc">هيكل الموقع وتنسيقه من الأساس بشكل صح ومنظم</div></div>
+          <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div><div class="skill-desc">تفاعلية وحركة وكل حاجة بتخلي الموقع يتنفس</div></div>
+          <div class="skill-card"><div class="skill-icon">⚛️</div><div class="skill-name">React</div><div class="skill-desc">بناء واجهات مستخدم ديناميكية وسريعة بكفاءة</div></div>
+          <div class="skill-card"><div class="skill-icon">🎨</div><div class="skill-name">Tailwind CSS</div><div class="skill-desc">تصميم سريع وجميل بدون ما أكتب CSS من الصفر</div></div>
+          <div class="skill-card"><div class="skill-icon">📦</div><div class="skill-name">Bootstrap & Sass</div><div class="skill-desc">أنظمة تصميم متكاملة وCSS منظم وقابل للتوسع</div></div>
+          <div class="skill-card"><div class="skill-icon">🔗</div><div class="skill-name">Axios & Chart.js</div><div class="skill-desc">استدعاء APIs وعرض البيانات بشكل بصري احترافي</div></div>
+        </div>
+        <div class="tags" style="margin-top:2rem; justify-content:flex-end">
+          <span class="tag tag-blue">HTML5</span>
+          <span class="tag tag-blue">CSS3</span>
+          <span class="tag tag-purple">React</span>
+          <span class="tag tag-purple">JavaScript</span>
+          <span class="tag tag-green">Tailwind</span>
+          <span class="tag tag-green">Bootstrap</span>
+          <span class="tag tag-gold">Sass</span>
+          <span class="tag tag-gold">Axios</span>
+          <span class="tag tag-blue">Chart.js</span>
+          <span class="tag tag-purple">SweetAlert2</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title" style="text-align:right">بتعلم دلوقتي 🚀</h2>
+        <div class="learning-card" style="flex-direction:row-reverse; text-align:right">
+          <div class="learning-icon">📚</div>
+          <div class="learning-text">
+            <h3>مش واقف عند حد</h3>
+            <p>بوسّع مهاراتي نحو Backend وبرمجة أعمق عشان أبقى مطور Full-Stack مع الوقت.</p>
+            <div class="learning-pills" style="justify-content:flex-end">
+              <span class="pill pill-cpp">⚙️ C++</span>
+              <span class="pill pill-php">🐘 PHP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title" style="text-align:right">خليني أساعدك 🤝</h2>
+        <div class="contact-grid">
+          <a class="contact-item" href="https://wa.me/201097543730" target="_blank">
+            <div class="contact-item-icon ci-green">💬</div>
+            <div class="contact-item-text"><small>WhatsApp</small><span>01097543730</span></div>
+          </a>
+          <a class="contact-item" href="mailto:radwanhamza454@gmail.com">
+            <div class="contact-item-icon ci-blue">📧</div>
+            <div class="contact-item-text"><small>Email</small><span>radwanhamza454@gmail.com</span></div>
+          </a>
+          <a class="contact-item" href="https://hamza22257.github.io/E3mar-Hamza/" target="_blank">
+            <div class="contact-item-icon ci-purple">🔗</div>
+            <div class="contact-item-text"><small>Portfolio</small><span>شوف شغلي</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Crafted with <em>❤️</em> by Hamza Mahmoud Saad &nbsp;·&nbsp; 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.skill-card');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(c => obs.observe(c));
+  </script>
+</body>
+</html>
